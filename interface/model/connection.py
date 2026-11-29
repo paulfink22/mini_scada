@@ -8,7 +8,7 @@ class ModbusConnection (ModbusSerialClient):
 		self.device_id: int=device_id
 		self.is_connected: bool=False
 	def get_holding_registers(self)->list:
-		pass
+		rr=self.read_holding_registers(address=0, count=10, device_id=self.device_id)
 	def check_connection(self, timeout: int)->bool:
 		if self.connected:
 			return True
@@ -23,5 +23,5 @@ class ModbusConnection (ModbusSerialClient):
 		if self.check_connection(2):
 			self.get_holding_registers()
 		else:
-			return 1
+			result=1
 		return result
